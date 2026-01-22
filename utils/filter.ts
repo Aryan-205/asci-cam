@@ -29,13 +29,20 @@ export default function processFrame(
       // Standard grayscale formula: 0.3R + 0.59G + 0.11B
       const gray = 0.3 * r + 0.59 * g + 0.11 * b;
 
-      const threshold = 100; 
+      // const threshold = 100; 
 
-      const value = gray > threshold ? 0 : 255;
+      // const value = gray > threshold ? 0 : 255;
 
-      data[i] = value;     // R
-      data[i + 1] = value; // G
-      data[i + 2] = value;
+      // data[i] = value;     // R
+      // data[i + 1] = value; // G
+      // data[i + 2] = value;
+
+      // inside the loop
+      data[i] = 255 - r;     // R
+      data[i + 1] = 255 - g; // G
+      data[i + 2] = 255 - b; // B
+      data[i + 3] = 255; // A
+
     }
 
     // 5. Put processed pixels back onto the canvas
